@@ -648,6 +648,163 @@ header h1 .t1,header h1 .t2{text-shadow:0 0 10px rgba(var(--glc),.95),0 0 24px r
  svg text{fill:#000!important}
  svg rect,svg circle{opacity:1!important;filter:none!important}
 }
+
+/* ========================================================
+   LIVELY & SHIMMERING ANIMATIONS (วิบวับๆ มีชีวิตชีวา)
+   ======================================================== */
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  35%, 100% { transform: translateX(240%) skewX(-22deg); }
+}
+@keyframes headerSparkle {
+  0%, 100% { opacity: .28; transform: scale(.98); }
+  50% { opacity: .82; transform: scale(1.02); }
+}
+@keyframes titleBreathe {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(var(--glc), .45)); }
+  50% { filter: drop-shadow(0 0 16px rgba(var(--glc), .85)); }
+}
+@keyframes donutGlow {
+  0%, 100% { filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .06)); }
+  50% { filter: drop-shadow(0 6px 22px rgba(var(--glc), .26)); }
+}
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes dotTwinkle {
+  0%, 100% { opacity: .85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+/* Header Ambient Twinkling Sparkles */
+header .hi::before {
+  content: "";
+  position: absolute;
+  inset: -16px -12px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 14% 24%, rgba(255,255,255,.95) 80%, transparent),
+    radial-gradient(2.5px 2.5px at 27% 72%, rgba(255,255,255,.85) 80%, transparent),
+    radial-gradient(1.8px 1.8px at 41% 18%, rgba(255,255,255,.9) 80%, transparent),
+    radial-gradient(2.5px 2.5px at 64% 22%, rgba(255,255,255,.95) 80%, transparent),
+    radial-gradient(2px 2px at 78% 76%, rgba(255,255,255,.85) 80%, transparent),
+    radial-gradient(2.2px 2.2px at 88% 30%, rgba(255,255,255,.9) 80%, transparent);
+  animation: headerSparkle 3.6s ease-in-out infinite;
+}
+header h1 .t1, header h1 .t2 {
+  animation: titleBreathe 3.8s ease-in-out infinite;
+}
+
+/* Crystal Shimmer Sweep across Active Nav, Year Pill & KPI Badge */
+.nb.on::before, #nd.on::before, .sb-year-box .yf-btn.on::before, .kn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+  pointer-events: none;
+  animation: shimmerSweep 4.8s ease-in-out infinite;
+}
+.kn { position: relative; overflow: hidden; }
+
+/* Donut & Status Indicators Lively Glow */
+.hc .d-chart {
+  animation: donutGlow 4.2s ease-in-out infinite;
+}
+.sd.ok, .sd.mix {
+  animation: dotTwinkle 2.8s ease-in-out infinite;
+}
+.tl button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .24s cubic-bezier(.3,1.5,.5,1), box-shadow .24s ease, filter .2s ease;
+}
+.tl button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.32) 0%, transparent 55%);
+  pointer-events: none;
+}
+.tl button:hover {
+  transform: translateY(-4px) scale(1.1) !important;
+  box-shadow: 0 10px 22px -6px rgba(0,0,0,.35), 0 0 14px -2px var(--ac);
+  filter: brightness(1.08);
+}
+
+/* Interactive Card & Button Polish */
+.dc[data-og]:hover {
+  box-shadow: 0 16px 34px -14px var(--ac), 0 0 0 1.5px var(--ac) !important;
+}
+#th_btn:hover, #thb:hover {
+  box-shadow: inset 0 2.5px 3px 0 #fff, 0 0 20px rgba(255,255,255,.65), 0 10px 26px -4px rgba(0,0,0,.3);
+}
+#up.show {
+  animation: floatBob 2.6s ease-in-out infinite;
+}
+#ch svg rect {
+  transition: filter .2s ease, opacity .2s ease;
+}
+#ch svg rect:hover {
+  filter: brightness(1.12) drop-shadow(0 0 6px var(--ac));
+}
+
+/* Enhanced Chart Entrance & Living Motion */
+@keyframes donutSpinIn {
+  from { opacity: 0; transform: rotate(-28deg) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes areaRise {
+  from { opacity: 0; transform: scaleY(0); }
+  to { opacity: .16; transform: scaleY(1); }
+}
+@keyframes lineFlow {
+  to { stroke-dashoffset: -20; }
+}
+body.pop .d-chart {
+  transform-origin: center;
+  animation: donutSpinIn .85s cubic-bezier(.2,.8,.2,1) both;
+}
+body.pop .c svg circle[stroke-dasharray] {
+  animation: draw 1.15s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(var(--si, 0) * 90ms);
+}
+body.pop .c svg rect {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow .8s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(var(--si, 0) * 55ms);
+}
+body.pop .mc svg polygon {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: areaRise 1s cubic-bezier(.22,1,.36,1) both;
+}
+body.pop .mc svg polyline {
+  animation: dash 1.2s cubic-bezier(.22,1,.36,1) both;
+}
+body.pop .mc svg circle:not([stroke-dasharray]) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: popin .5s cubic-bezier(.3,1.5,.5,1) both;
+  animation-delay: calc(200ms + var(--si, 0) * 70ms);
+}
+.mc svg line[stroke-dasharray] {
+  animation: lineFlow 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header .hi::before, header h1 .t1, header h1 .t2,
+  .nb.on::before, #nd.on::before, .sb-year-box .yf-btn.on::before, .kn::after,
+  .hc .d-chart, .sd.ok, .sd.mix, #up.show,
+  .mc svg line[stroke-dasharray] {
+    animation: none !important;
+  }
+}
 </style>
 <!-- Firebase SDK (Real-time Cloud Database) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1835,7 +1992,7 @@ document.addEventListener("click",function(e){
   return;
  }
 });
-document.getElementById("nd").addEventListener("click",function(){ov(null);adm=false;view="home";curG="all";clrAd();render();window.scrollTo(0,0)});
+document.getElementById("nd").addEventListener("click",function(){ov(null);adm=false;view="home";curG="all";clrAd();afterRender.lv="";render();window.scrollTo(0,0)});
 document.getElementById("hb").addEventListener("click",function(){document.body.classList.toggle("open")});var thp=document.getElementById("thp"),thPop=document.getElementById("th_pop");document.getElementById("thb").addEventListener("click",function(e){e.stopPropagation();if(thPop)thPop.hidden=true;thp.hidden=!thp.hidden});document.getElementById("th_btn").addEventListener("click",function(e){e.stopPropagation();thp.hidden=true;if(thPop)thPop.hidden=!thPop.hidden});document.addEventListener("click",function(e){if(!thp.hidden&&!(e.target.closest&&e.target.closest("#thp")))thp.hidden=true;if(thPop&&!thPop.hidden&&!(e.target.closest&&e.target.closest("#th_pop")))thPop.hidden=true});document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){thp.hidden=true;if(thPop)thPop.hidden=true}
  if(e.key==="Enter"){
@@ -1865,9 +2022,9 @@ document.getElementById("dt").addEventListener("click",function(e){if(e.target.i
   }
  });
 });
-function stagger(){[".hero>.c",".dc",".ch2>.c",".tl button","#tb tr",".mc",".al"].forEach(function(q){document.querySelectorAll(q).forEach(function(e,i){e.style.setProperty("--i",i)})})}
-function countUp(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("#sum svg text.v,.hr .big").forEach(function(el){var nd=el.firstChild;if(!nd||nd.nodeType!==3)return;var m=/^(\d+)(%?)(\s*)$/.exec(nd.nodeValue);if(!m)return;var to=+m[1],t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-p,3);nd.nodeValue=Math.round(to*e)+m[2]+m[3];if(p<1)requestAnimationFrame(f)})(t0)})}
-function afterRender(){stagger();var vv=view+(view==="kpi"?sel:"");if(vv!==afterRender.lv){afterRender.lv=vv;var b=document.body;b.classList.add("pop");clearTimeout(afterRender.t);afterRender.t=setTimeout(function(){b.classList.remove("pop")},1700);countUp()}}
+function stagger(){[".hero>.c",".dc",".ch2>.c",".tl button","#tb tr",".mc",".al"].forEach(function(q){document.querySelectorAll(q).forEach(function(e,i){e.style.setProperty("--i",i)})});document.querySelectorAll("#ch svg,.mc svg,.d-chart").forEach(function(svg){svg.querySelectorAll("rect,circle[stroke-dasharray],circle:not([stroke-dasharray])").forEach(function(el,idx){el.style.setProperty("--si",idx)})})}
+function countUp(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("#sum svg text.v,.dc svg text.v,.hr .big").forEach(function(el){var nd=el.firstChild;if(!nd||nd.nodeType!==3)return;var m=/^(\d+)((?:%|\s*\/\s*\d+)?)(\s*)$/.exec(nd.nodeValue);if(!m)return;var to=+m[1],t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/950),e=1-Math.pow(1-p,3);nd.nodeValue=Math.round(to*e)+m[2]+m[3];if(p<1)requestAnimationFrame(f)})(t0)})}
+function afterRender(){stagger();var vv=view+"|"+curG+"|"+CURY+"|"+flt+"|"+(view==="kpi"&&DATA[sel]?sel+"_"+cst(DATA[sel]):"");if(vv!==afterRender.lv){afterRender.lv=vv;var b=document.body;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");clearTimeout(afterRender.t);afterRender.t=setTimeout(function(){b.classList.remove("pop")},1850);countUp()}}
 var upb=document.getElementById("up");if(window.addEventListener)window.addEventListener("scroll",function(){upb.classList.toggle("show",(window.scrollY||0)>420)});upb.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
 var SNAP={"k1": {"meta": "{\"tg\":\"ลดลงจากปี 68\",\"r\":\"dn\",\"v\":0,\"o\":\"รองผู้อำนวยการฝ่ายการแพทย์ 1\",\"t\":\"อัตราเสียชีวิต 5 โรคยุทธศาสตร์ ลดลง\",\"d\":0,\"u\":\"%\",\"f\":\"รายไตรมาส\",\"note\":\"\"}", "rows": "[[\"STEMI\",9.27,13.33,18.46,9.09,5.17,null],[\"Stroke\",12.17,14.47,13.88,12.8,null,null],[\"Sepsis\",16.67,31.17,29.93,28.35,null,null,null],[\"Newborn\",0.45,1.89,1.72,1.5,null,null],[\"Trauma\",4.14,7.59,4.57,4.08,null,null]]"}, "k12": {"meta": "{\"tg\":\"≤ 90 นาที\",\"r\":\"le\",\"v\":90,\"o\":\"รองผอ.สุขภาพดิจิทัล\",\"t\":\"เวลารอคอยเฉลี่ย OPD\",\"d\":1,\"u\":\"นาที\",\"f\":\"รายไตรมาส\",\"note\":\"\"}", "rows": "[[\"OPD Waiting Time\",null,99.6,97.7,98.3,96.9,98.13]]"}, "k16": {"meta": "{\"tg\":\"ลดลงจากปี 68\",\"r\":\"dn\",\"v\":0,\"o\":\"รองผอ.พัฒนาระบบบริการ / ผู้ช่วย ผอ.จัดเก็บรายได้\",\"t\":\"อัตรา Claim Denial/Reject ลดลง\",\"d\":2,\"u\":\"%\",\"f\":\"รายไตรมาส\",\"note\":\"Q3 = 0.065 ดูผิดปกติ (Q1 4.37, Q2 3.95) ควรตรวจสอบหน่วย · ไม่มีค่าฐานปี 68\"}", "rows": "[[\"Claim Denial Rate\",8.34,4.37,3.95,2.33,1.14,null]]"}, "k17": {"meta": "{\"t\":\"ความศรัทธาต่อโรงพยาบาล\",\"d\":2,\"r\":\"ge\",\"v\":80,\"tg\":\"≥ 80%\",\"u\":\"%\",\"f\":\"รายปี\",\"fm\":\"y\",\"o\":\"รองผอ.สุขภาพดิจิทัล / การพยาบาล\",\"note\":\"\",\"res\":false,\"rl\":\"จำนวนที่แก้ไขแล้ว\"}", "rows": "[[\"ความศรัทธา\",null,null,null,null,null,93.7]]"}, "k18": {"meta": "{\"t\":\"ความพึงพอใจของผู้รับบริการ\",\"d\":2,\"r\":\"ge\",\"v\":85,\"tg\":\"≥ 85%\",\"u\":\"%\",\"f\":\"รายปี\",\"fm\":\"y\",\"o\":\"รองผอ.สุขภาพดิจิทัล / การพยาบาล / พัฒนาคุณภาพ\",\"note\":\"\",\"res\":false,\"rl\":\"จำนวนที่แก้ไขแล้ว\"}", "rows": "[[\"ความพึงพอใจ\",null,null,null,null,null,86.27]]"}, "k19": {"meta": "{\"tg\":\"≤ 130 เรื่อง/ปี (ลด ≥10%) · แก้ไข 100%\",\"r\":\"le\",\"v\":130.5,\"o\":\"รองผอ.การแพทย์ 1, 2 / พัฒนาระบบบริการ\",\"t\":\"ข้อร้องเรียนลดลง ≥10% และแก้ไขครบ 100%\",\"d\":2,\"u\":\"เรื่อง\",\"f\":\"รายไตรมาส\",\"note\":\"ยังไม่ครบปี · แก้ไขข้อร้องเรียนได้ 100% ทั้ง Q1 และ Q2 · ฐานปี 68 = 145 เรื่อง\"}", "rows": "[[\"จำนวนข้อร้องเรียน\",145,26,63,42,64,195,null,[26,63,33,24,89]]]"}, "k2": {"meta": "{\"t\":\"ความพิการรุนแรง Stroke/Trauma ลดลง\",\"d\":0,\"r\":\"none\",\"v\":0,\"tg\":\"ไฟล์ระบุ \\\"เพิ่มขึ้น\\\" (เทมเพลตระบุ ลดลง)\",\"u\":\"คะแนน\",\"f\":\"รายไตรมาส\",\"fm\":\"q\",\"o\":\"รองผู้อำนวยการฝ่ายการแพทย์ 2\",\"note\":\"ทิศทางเป้าหมายในไฟล์ขัดกับเทมเพลต และค่า Stroke ยังไม่ระบุความหมาย จึงยังประเมินสถานะไม่ได้\",\"res\":false,\"rl\":\"จำนวนที่แก้ไขแล้ว\"}", "rows": "[[\"Stroke (คะแนน mRS ลดลง)\",null,68.92,76.8,null,null,null],[\"Trauma\",null,\"กำลังดำเนินการ\",\"กำลังดำเนินการ\",null,null,null]]"}, "k22": {"meta": "{\"tg\":\"ผ่านเกณฑ์\",\"r\":\"none\",\"v\":0,\"o\":\"รองผอ.สุขภาพดิจิทัล / ผู้ช่วย ผอ.เทคโนโลยีสารสนเทศ\",\"t\":\"ผ่านเกณฑ์ Smart Hospital และ HA IT\",\"d\":2,\"u\":\"\",\"f\":\"รายปี\",\"note\":\"HA IT: โรงพยาบาลยังไม่ได้ขอรับการประเมิน (ข้อมูล ณ 21 พ.ค. 69)\"}", "rows": "[[\"Smart Hospital\",null,null,null,null,null,\"ระดับเงิน\",null],[\"HA IT\",\"N/D\",null,null,null,null,null]]"}, "k3": {"meta": "{\"tg\":\"ลดลงจากปี 68\",\"r\":\"dn\",\"v\":0,\"o\":\"รองผู้อำนวยการฝ่ายการแพทย์ 2\",\"t\":\"ภาวะแทรกซ้อนที่ป้องกันได้ ลดลง\",\"d\":0,\"u\":\"%\",\"f\":\"รายไตรมาส\",\"note\":\"มีค่าฐานปี 68 เฉพาะ Neonatal sepsis\"}", "rows": "[[\"Traumatic Shock\",null,0.56,0.99,1.24,1.01,null],[\"Septic shock\",null,11.11,9.43,9.62,16.67,null],[\"Aspiration Pneumonia\",null,0.37,0.17,0,0.88,null],[\"Neonatal sepsis\",9.61,3.47,1.45,2.34,5.01,null],[\"Cardiogenic shock\",null,3.19,4.24,4.05,4.6,null]]"}, "k6": {"meta": "{\"t\":\"Adverse Event ระดับ E–I ลดลง ≥10%\",\"d\":0,\"r\":\"ge\",\"v\":100,\"tg\":\"100 %\",\"u\":\"ครั้ง\",\"f\":\"รายไตรมาส\",\"o\":\"รองผอ.พัฒนาระบบบริการ / ผู้ช่วย ผอ.บริหารความเสี่ยง\",\"note\":\"อยู่ระหว่างดำเนินการ\"}", "rows": "[[\"AE ระดับ E–I\",null,null,null,null,null,90]]"}, "k7": {"meta": "{\"tg\":\"ลดลงจากปี 68\",\"r\":\"dn\",\"v\":0,\"o\":\"รองผู้อำนวยการฝ่ายการแพทย์ 1\",\"t\":\"อัตรา Refer-out 5 โรคยุทธศาสตร์ ลดลง\",\"d\":1,\"u\":\"%\",\"f\":\"รายไตรมาส\",\"note\":\"Sepsis ไม่มีค่าฐานปี 68 (N/A)\"}", "rows": "[[\"STEMI\",2.62,11.11,9.23,2.22,15.52,9.86],[\"Stroke\",0.5,0.92,0.53,0.77,null,null],[\"Sepsis\",null,0,0.73,0.52,null,null],[\"Newborn\",0.54,1.26,1.15,0.9,null,null],[\"Trauma\",10.89,2.53,4,3.27,null,null]]"}};
 (function(){try{KD=JSON.parse(JSON.stringify(SNAP));applyOv()}catch(e){}})();
